@@ -81,6 +81,19 @@ Create a new Excel file in the same directory as the source file:
 
 ---
 
+## QA after every build (required)
+Immediately when the code of a version is finished and its tests pass, before building or publishing: run a short workflow
+of several agents that check the system from different angles and with different use cases - code, design, product,
+features, operations, and anything else worth checking - and find what is broken and what does not work well. Then do
+**one** round of fixes based on their findings. Do it without asking. The full rule: "Required at the end of every build"
+in `C:\Claude Projects\CLAUDE.md`.
+
+In this project:
+- Each agent works on its own temporary copy of the source Excel file. Never run the SharePoint sync as a test.
+- Use cases to divide: a catalog that does not exist, or typed in lower case or with spaces; no results in the date range;
+  dates saved as text; an end date before the start date; a source file that is missing, old or open in Excel; a large
+  file; results compared with the source file.
+
 ## Notes
 - Console/terminal UI only — no GUI.
 - Use `openpyxl` for reading/writing Excel files.
